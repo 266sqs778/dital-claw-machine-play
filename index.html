@@ -56,28 +56,39 @@
         <h3>激励视频广告</h3>
         <div class="adScreen"><div class="adBar" id="adBar"></div><span>约 15–30 秒</span></div>
         <p>真机上这一层由微信原生全屏广告接管，只有完整看完才会回调发币。这里为方便自测，可直接点下面三种结果。</p>
-        <button class="primary" id="adDone">看完了 → 发 20 币</button>
+        <button class="primary" id="adDone">看完了 → 随机发 10–30 币</button>
         <button id="adSkip">中途关掉 → 不发币</button>
-        <button id="adErr">模拟加载失败 → 送 2 币</button>
+        <button id="adErr">模拟加载失败 → 随机送 10–30 币</button>
       </div>
     </div>
   </div></div>
   <div class="side">
-    <h1>地摊抓娃娃 · 竖屏版 v2.1</h1>
+    <h1>地摊抓娃娃 · 竖屏版 v2.7（典藏卡交互修复）</h1>
     <div class="tag">微信小游戏工程 · 浏览器预览</div>
     <p><b>一个动作</b>：点机柜里任意一只梗娃，爪子就过去下爪。没有甩爪、没有节拍、没有连点、没有调参面板。</p>
     <p><b>v2 精修三件套</b>：① 8 只原创 meme 梗娃（躺平猫 / 干饭狗 / 柠檬猫 / 暴躁狗 / 摆烂蛙 / 卷王鼠 / emo企鹅 / 暴富猫），每只带专属表情和随身道具，抓到时飘梗标签；② 老板改成具象东北大姨：花棉袄、盘头丸子、大金链子、小摊台 + 币罐 + 蒲扇；③ 机柜立体化。</p>
     <p><b>v2.1 手感与空间修正</b>：柜内改成看得见的<b>立方体盒子</b>——后壁小矩形、四片梯形内壁、带透视网格的地板、八条棱线、前框立柱，娃娃影子投在地板上；修掉「娃娃被夹住后还留在底部、爪子空着上升再瞬移」的时序断裂，现在娃娃每帧都挂在爪下；整套演出从 3.58s 压到 <b>2.30s</b>，出货娃娃改为渐隐落洞、补娃空档归零。</p>
     <p>玩家只看得到三样东西：<b>圈币 / 保底进度 / 图鉴</b>，剩下交给东北大姨说。</p>
-    <h2>语音</h2>
+    <h2>东北味儿音效 · BGM（v2.3 新增）</h2>
+    <p id="sfxState">音效引擎加载中…</p>
+    <p><b>招牌音效</b>：夹住瞬间「登登锵」锣鼓点 + 随机东北短喊（8 条：啪！夹住了 / 嘎嘎拿捏 / 中！夹住啦…），滑落 4 条、出货 4 条，连点不重样。全部辽宁话小蓓真人音色，非机械 TTS。</p>
+    <p><b>BGM</b>：秧歌调纯合成循环（五声音阶 + 唢呐音色 + 锣鼓），零音频文件、零版权。老板说话时自动压低音乐。</p>
+    <button class="btn" id="tryClamp">试听 · 夹住招牌音效</button>
+    <button class="btn" id="tryBgm">试听 · 秧歌 BGM（点开/关）</button>
+    <p style="font-size:12px;color:#8A8172">游戏内「规则 / 概率」页有<b>音效 / 音乐 / 老板说话</b>三个独立开关，默认全开。短喊改词见 <code>tools/gen_sfx.py</code>，锣鼓与 BGM 见 <code>minigame/js/audio.js</code>。</p>
+    <h2>老板长台词</h2>
     <p id="voiceState">东北话语音包加载中…</p>
     <button class="btn" id="tryVoice">试听老板开场</button>
-    <button class="btn" id="toggleVoice">开关声音</button>
-    <p style="font-size:12px;color:#8A8172">16 条辽宁话（东北官话）「小蓓」预录音频，不是浏览器机械 TTS。改词重录见 <code>tools/gen_voice.py</code>。</p>
+    <button class="btn" id="toggleVoice">开关老板说话</button>
+    <p style="font-size:12px;color:#8A8172">20 条辽宁话（东北官话）「小蓓」预录音频，不是浏览器机械 TTS。改词重录见 <code>tools/gen_voice.py</code>。</p>
+    <h2>典藏全息卡（v2.6 新增 · v2.7 修交互）</h2>
+    <p>每抓到一只娃娃，都会现场抽一张<b>典藏全息卡</b>：普通 58% / 稀有 26% / 全息 11% / 超稀 4% / 隐藏 1%，同一只娃娃也能抽到不同档。出货后先<b>翻牌揭示</b>，卡面是暖色彩虹流光＋星尘＋清漆高光的全息质感，和抓到的娃娃同一只。</p>
+    <p>点顶部状态卡<b>「点开看典藏 ›」</b>进收藏册，看已收录的典藏卡（2×4 格子，未收录显示问号）。翻牌页和图鉴详情都能<b>下载 PNG</b>、<b>分享给好友</b>：本页直接存 PNG／系统分享，微信小游戏里存相册／转发卡片。</p>
+    <p>v2.7 修好了误触：<b>点卡面不会再让卡消失</b>。翻牌页按「收下」继续、图鉴点「返回图鉴／返回摊位」退回，三个卡片面板右上角都有明确的<b>×</b>关闭按钮；不小心点到卡面或面板空白处都会停在原地。</p>
     <h2>广告换币 · 现在就能试</h2>
-    <p>开局点一下<b>领 20 币</b>，抓完 10 把后会自动弹「看广告 · 再领 20 币」。本页用<b>模拟广告浮层</b>代替微信原生广告，三种结果都能亲手试：看完发 20 币、中途关掉不发、加载失败送 2 币。</p>
+    <p>开局点一下<b>领 20 币</b>，抓完 10 把后会自动弹「看广告 · 领 10–30 币」。本页用<b>模拟广告浮层</b>代替微信原生广告，三种结果都能亲手试：看完<b>随机发 10–30 币</b>、中途关掉不发、加载失败随机送 10–30 币。</p>
     <p>真机上把后台拿到的 <code>adUnitId</code> 填进 <code>minigame/js/ad-config.js</code>，同一套逻辑自动切到真实激励视频；这层模拟浮层<b>不会进小游戏包</b>。</p>
-    <p>按微信规范，广告不是唯一续玩方式：面板可关闭，底部还有常驻「免费领 2 币」。</p>
+    <p>按微信规范，广告不是唯一续玩方式：面板可关闭，底部还有常驻「免费领 10–30 币」（每次随机）。</p>
     <h2>怎么在微信里跑</h2>
     <ol>
       <li>装「微信开发者工具」，左侧选<b>小游戏</b> → 导入项目</li>
@@ -91,6 +102,9 @@
 </div>
 
 <script src="minigame/audio/lines.js"></script>
+<script src="minigame/audio/sfx/shouts.js"></script>
+<script src="minigame/js/audio.js"></script>
+<script src="minigame/js/cards.js"></script>
 <script src="minigame/js/core.js"></script>
 <script>
 (function(){
@@ -110,42 +124,72 @@
   }
   window.addEventListener('resize',fit);fit();
 
-  /* ---- 东北话语音包：优先真 mp3，缺文件或不支持时退回字幕 + 浏览器 TTS ---- */
-  var voiceEl=new Audio(),voiceOK=true,ttsOK=('speechSynthesis' in window);
+  /* ---- 老板语音总线：长台词 + 短喊共用一条通道，任何时刻都只有一个声音 ----
+   * 规则：
+   *   1. 全部是辽宁话预录 mp3，绝不使用浏览器 TTS（杜绝普通话机械音）。
+   *   2. 短喊可以「抢话」打断正在说的长台词（夹住瞬间的即时反馈）；
+   *      长台词不能打断短喊，只能排队等它说完 —— 所以短喊永远完整、绝不重叠。
+   *   3. 缺文件或播放失败时只留字幕，不出声，也不fallback到任何普通话。
+   */
+  var voiceEl=new Audio();
   var stateEl=document.getElementById('voiceState');
-  voiceEl.addEventListener('error',function(){voiceOK=false;setState();});
-  function setState(){
-    stateEl.textContent=voiceOK?'东北话语音包已就绪（16 条）：'+'zh-CN-liaoning-XiaobeiNeural'
-      :(ttsOK?'语音文件不可用，已降级为浏览器 TTS（机械音）':'语音文件不可用，仅字幕');
-    stateEl.style.color=voiceOK?'#3B6D11':'#C6322B';
+  stateEl.textContent='东北话已就绪（20 条长台词 + 16 条短喊）：zh-CN-liaoning-XiaobeiNeural · 单一语音通道';
+  stateEl.style.color='#3B6D11';
+  var speechQ=[],speaking=false,speakingKind=null,speakToken=0,unlocked=false,pendingSpeech=[];
+  function duckNow(){var e=engine();if(e)e.setDucking();}
+  function speak(src,kind){
+    if(!unlocked){if(pendingSpeech.length<6)pendingSpeech.push({src:src,kind:kind});return;}
+    if(speechQ.length>3)speechQ.splice(0,1);          // 连点时防止语音堆积
+    if(speaking&&speakingKind==='line'&&kind==='shout'){
+      speechQ.unshift({src:src,kind:kind});            // 短喊抢话，插到队首
+      try{voiceEl.pause();}catch(e){}
+      speakNext();
+    }else{
+      speechQ.push({src:src,kind:kind});
+      if(!speaking)speakNext();
+    }
   }
-  setState();
-  function fallbackSpeak(text){
-    if(!ttsOK||!window.speechSynthesis)return;
+  function speakNext(){
+    if(!speechQ.length){speaking=false;speakingKind=null;return;}
+    speaking=true;
+    var item=speechQ.shift(),token=++speakToken;
+    speakingKind=item.kind;
+    voiceEl.onended=function(){if(token===speakToken)speakNext();};
+    voiceEl.onerror=function(){if(token===speakToken)speakNext();};
     try{
-      window.speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=1.06;u.pitch=0.94;
-      window.speechSynthesis.speak(u);
-    }catch(e){}
-  }
-  var unlocked=false,pending=null;   // 浏览器要求首次手势后才允许出声
-  function playVoice(id,text){
-    if(!unlocked){pending={id:id,text:text};return;}
-    if(!voiceOK){fallbackSpeak(text);return;}
-    try{
-      voiceEl.pause();voiceEl.src='minigame/audio/'+id+'.mp3';voiceEl.currentTime=0;
+      voiceEl.pause();voiceEl.src=item.src;voiceEl.currentTime=0;
       var p=voiceEl.play();
-      if(p&&p.catch)p.catch(function(){fallbackSpeak(text);});
-    }catch(e){fallbackSpeak(text);}
+      if(p&&p.catch)p.catch(function(){if(token===speakToken)speakNext();});
+      duckNow();
+    }catch(e){if(token===speakToken)speakNext();}
   }
-  function unlock(){if(unlocked)return;unlocked=true;if(pending){var q=pending;pending=null;playVoice(q.id,q.text);}}
+  function playVoice(id,text){speak('minigame/audio/'+id+'.mp3','line');}
+  function stopAllSpeech(){
+    speechQ=[];speakToken++;
+    speaking=false;speakingKind=null;   // 不重置会让后续语音入队后卡死、彻底没声音
+    try{voiceEl.pause();}catch(e){}
+    if(pendingSpeech.length)pendingSpeech=[];
+  }
+  function unlock(){
+    if(unlocked)return;unlocked=true;
+    var q=pendingSpeech;pendingSpeech=[];
+    for(var i=0;i<q.length;i++)speak(q[i].src,q[i].kind);
+    var e=engine();
+    if(e&&game&&game.bgmOn)e.startBgm();   // 首次手势后 BGM 才起
+  }
 
-  /* ---- 音效：Web Audio 现场合成 ---- */
-  var ac=null;
+  /* ---- 音效：ClawAudio 锣鼓点 + 秧歌 BGM（纯合成），失败退回电子 beep ---- */
+  var ac=null,audioEngine=null;
   function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return ac;}
+  function engine(){
+    if(audioEngine)return audioEngine;
+    var a=audio();
+    if(a&&window.ClawAudio){try{audioEngine=window.ClawAudio.create(a);}catch(e){}}
+    return audioEngine;
+  }
   var SFX={coin:[660,880,.10],motor:[180,120,.18],slip:[420,180,.22],miss:[220,150,.14],
     win:[520,990,.30],blip:[520,620,.07],laugh:[330,440,.14],sigh:[300,190,.20]};
-  function playSfx(name){
+  function beep(name){
     var a=audio(),p=SFX[name];if(!a||!p)return;
     try{
       var o=a.createOscillator(),g=a.createGain();
@@ -155,6 +199,35 @@
       g.gain.exponentialRampToValueAtTime(.001,a.currentTime+p[2]);
       o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+p[2]+.02);
     }catch(e){}
+  }
+  function playSfx(name){
+    var e=engine();
+    if(name==='clamp'||name==='slip'||name==='win'){
+      if(e){e.drum(name);return;}
+    }
+    beep(name);
+  }
+
+  /* ---- 东北话短喊：不新建 Audio 实例，直接进同一条语音总线（杜绝重叠）---- */
+  var SHOUTS=(window.ClawShouts&&window.ClawShouts.shouts)||[],lastShoutId='';
+  function playShout(group){
+    if(!SHOUTS.length)return;
+    var pool=SHOUTS.filter(function(s){return s.key===group;});
+    if(!pool.length)return;
+    var pick=pool[Math.floor(Math.random()*pool.length)];
+    if(pool.length>1&&pick.id===lastShoutId)pick=pool[(pool.indexOf(pick)+1)%pool.length];
+    lastShoutId=pick.id;
+    speak('minigame/audio/sfx/'+pick.id+'.mp3','shout');
+  }
+
+  /* ---- 音效引擎状态提示 ---- */
+  var sfxStateEl=document.getElementById('sfxState');
+  if(sfxStateEl){
+    var sfxOK=!!(window.ClawAudio&&window.ClawShouts&&SHOUTS.length);
+    sfxStateEl.textContent=sfxOK
+      ?'音效引擎已就绪：16 条东北短喊 + 锣鼓点 + 秧歌 BGM（'+SHOUTS.length+' 条短喊）'
+      :'音效脚本未加载：请确认已把本 HTML 与 minigame/ 放在同一层';
+    sfxStateEl.style.color=sfxOK?'#3B6D11':'#C6322B';
   }
 
   /* ---- 存档 ---- */
@@ -180,6 +253,58 @@
   document.getElementById('adSkip').addEventListener('click',function(){finishAd({status:'ok',ended:false});});
   document.getElementById('adErr').addEventListener('click',function(){finishAd({status:'error',errCode:1004});});
 
+  /* ---- v2.6 典藏卡导出：浏览器端下载 PNG / 系统分享 / 翻牌音 ---- */
+  function renderCardPng(card){
+    var c=document.createElement('canvas');c.width=600;c.height=840;
+    var g=c.getContext('2d');
+    g.fillStyle='#F6F0E2';g.fillRect(0,0,600,840);
+    g.setTransform(2,0,0,2,0,0);
+    game.drawCardTo(g,card,150,200,1.62);
+    g.setTransform(1,0,0,1,0,0);
+    g.fillStyle='#C6322B';g.textAlign='center';g.font='bold 30px sans-serif';
+    g.fillText('地摊抓娃娃 · 典藏卡',300,784);
+    g.fillStyle='#8A8172';g.font='22px sans-serif';
+    g.fillText(card.label+' · No.'+card.no+' · '+card.name,300,818);
+    return c.toDataURL('image/png');
+  }
+  function exportCard(card,kind){
+    if(!card)return;
+    if(kind==='reveal'){
+      var e=engine();if(e&&card.rank>=2)e.drum('win');
+      return;
+    }
+    var dataUrl=renderCardPng(card);
+    var fname='抓娃娃典藏卡_'+card.name+'_'+card.no+'.png';
+    if(kind==='download'){
+      var a=document.createElement('a');a.href=dataUrl;a.download=fname;
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+    }else if(kind==='share'){
+      var text='我抓到了「'+card.name+'」'+card.mark+card.label+'典藏卡，来比比谁手气好！';
+      // 支持 Web Share API（含文件）直接分享图片；否则复制文案，图片已可下载
+      try{
+        if(navigator.share){
+          fetch(dataUrl).then(function(r){return r.blob();}).then(function(blob){
+            var file=new File([blob],fname,{type:'image/png'});
+            if(navigator.canShare&&navigator.canShare({files:[file]})){
+              navigator.share({files:[file],title:'典藏卡',text:text}).catch(function(){});
+            }else navigator.share({title:'典藏卡',text:text}).catch(function(){});
+          }).catch(function(){navigator.share({title:'典藏卡',text:text}).catch(function(){});});
+        }else{
+          var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+          ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);
+          alert('分享文案已复制，卡面 PNG 也已下载，发给好友吧！');
+          var d=document.createElement('a');d.href=dataUrl;d.download=fname;d.click();
+        }
+      }catch(e){}
+    }
+  }
+
+  /* ---- 减弱动效：系统偏好优先，玩家在规则页的开关可覆盖 ---- */
+  var savedState = storage.get();
+  var sysReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var reduceMotion = savedState && typeof savedState.reduceMotion === 'boolean'
+    ? savedState.reduceMotion : sysReduce;
+
   var Core=window.ClawCore;
   if(!Core){
     var warn=document.getElementById('voiceState');
@@ -187,8 +312,11 @@
     warn.style.color='#C6322B';
     return;
   }
-  var game=Core.createGame({voice:playVoice,sfx:playSfx,storage:storage,ads:ads});
+  var game=Core.createGame({voice:playVoice,sfx:playSfx,shout:playShout,resetVoice:stopAllSpeech,storage:storage,ads:ads,exportCard:exportCard,reduceMotion:reduceMotion});
   window.__clawGame=game; // 供冒烟测试与调试
+  window.__clawExportProbe=function(card,kind){exportCard(card,kind);}; // 供验证脚本测试导出链
+  window.__clawSpeechProbe=function(){return{speaking:speaking,kind:speakingKind,queue:speechQ.length,unlocked:unlocked};};
+  window.__clawStopSpeech=stopAllSpeech;
 
   document.getElementById('tryVoice').addEventListener('click',function(){
     audio();unlock();playVoice('v01','来啦老弟！两币一把，抓着算你本事！');
@@ -196,7 +324,16 @@
   });
   document.getElementById('toggleVoice').addEventListener('click',function(){
     game.voiceOn=!game.voiceOn;
-    if(!game.voiceOn){voiceEl.pause();if(window.speechSynthesis)window.speechSynthesis.cancel();}
+    if(!game.voiceOn){speechQ=[];speakToken++;voiceEl.pause();}
+  });
+  document.getElementById('tryClamp').addEventListener('click',function(){
+    audio();unlock();playSfx('clamp');playShout('clamp');
+  });
+  var tryBgm=document.getElementById('tryBgm');
+  tryBgm.addEventListener('click',function(){
+    audio();unlock();var e=engine();if(!e)return;
+    if(e.playing){e.stopBgm();tryBgm.textContent='试听 · 秧歌 BGM（点开）';}
+    else{e.startBgm();tryBgm.textContent='试听 · 秧歌 BGM（点关）';}
   });
 
   function point(e){
@@ -208,10 +345,18 @@
     var p=point(e);game.tap(p.x,p.y);
   });
 
-  var last=0;
+  var last=0,lastBgmOn=null;
   function frame(ts){
     var dt=last?(ts-last)/1000:.016;last=ts;
     game.update(dt);
+    var e=engine();
+    if(e){
+      if(game.bgmOn!==lastBgmOn){
+        if(unlocked&&game.bgmOn)e.startBgm();else e.stopBgm();
+        lastBgmOn=game.bgmOn;
+      }
+      e.tick();
+    }
     ctx.setTransform(dpr,0,0,dpr,0,0);
     game.draw(ctx);
     requestAnimationFrame(frame);
